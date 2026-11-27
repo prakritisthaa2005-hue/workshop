@@ -6,21 +6,22 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    public function up(): void
-    {
-        Schema::create('students', function (Blueprint $table) {
-            $table->id();
-            $table->string('name');
-            $table->string('email')->unique();
-            $table->string('phone');
-            $table->string('address');
-            $table->date('date_of_birth');
-            $table->timestamps();   // created_at, updated_at
-        });
-    }
+   public function up(): void
+{
+    Schema::create('courses', function (Blueprint $table) {
+        $table->id();
+        $table->string('name');
+        $table->text('description')->nullable();
+        $table->unsignedInteger('duration');
+        $table->decimal('fee', 10, 2);
+        $table->string('difficulty');
+        $table->boolean('is_active')->default(true);
+        $table->timestamps();
+    });
+}
 
     public function down(): void
     {
-        Schema::dropIfExists('students');
+        Schema::dropIfExists('courses');
     }
 };
